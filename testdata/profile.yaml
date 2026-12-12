@@ -1,0 +1,20 @@
+---
+version: v1
+type: profile
+name: local-remediation-demo
+display_name: Local remediation demo
+context:
+  provider: github
+alert: "off"
+remediate: "on"
+repository:
+  - type: secret_scanning
+    def: {}
+  - type: dependabot_configured
+    name: dependabot-gomod
+    def:
+      package_ecosystem: gomod
+      schedule_interval: daily
+      apply_if_file: go.mod
+  - type: output_driven_rest
+    def: {}

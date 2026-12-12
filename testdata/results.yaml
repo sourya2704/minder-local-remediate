@@ -1,0 +1,8 @@
+# One evaluation result per rule, as `minder profile status` would report it.
+- rule_type: secret_scanning
+  status: failure
+- rule_type: dependabot_configured
+  rule_name: dependabot-gomod
+  status: failure
+- rule_type: output_driven_rest
+  status: success

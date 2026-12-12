@@ -1,0 +1,35 @@
+---
+version: v1
+release_phase: alpha
+type: rule-type
+name: output_driven_rest
+display_name: REST remediation driven by the evaluation output
+short_failure_message: Setting is wrong
+severity:
+  value: low
+context:
+  provider: github
+description: Test rule type whose REST method, endpoint and body come from the evaluation output.
+guidance: Test only.
+def:
+  in_entity: repository
+  rule_schema: {}
+  ingest:
+    type: rest
+    rest:
+      endpoint: "/repos/{{.Entity.Owner}}/{{.Entity.Name}}"
+      parse: json
+  eval:
+    type: rego
+    rego:
+      type: deny-by-default
+      def: |
+        package minder
+        default allow := false
+        default output := {}
+  remediate:
+    type: rest
+    rest:
+      method: '{{ with index .EvalResultOutput "method" }}{{ . }}{{ end }}'
+      endpoint: '/repos/{{.Entity.Owner}}/{{.Entity.Name}}/{{ index .EvalResultOutput "path" }}'
+      body: '{{ toJson (index .EvalResultOutput "body") }}'
