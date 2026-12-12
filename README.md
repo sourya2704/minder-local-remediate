@@ -17,6 +17,14 @@ It reads the **real rule type and profile files** from
 [minder-rules-and-profiles](https://github.com/mindersec/minder-rules-and-profiles), using
 Minder's own API types, and renders templates the way the server does.
 
+## Demo (1 minute)
+
+![Clone, build, test, preview a REST fix, preview and apply a pull request fix, and remediate a whole profile](docs/demo.gif)
+
+Every command and output in the demo is real, recorded on a fresh clone. Full-quality videos:
+[1-minute overview (MP4)](docs/demo-1min.mp4) ·
+[3-minute setup walkthrough from scratch (MP4)](docs/demo-setup-3min.mp4).
+
 ## Quick start
 
 ```sh
